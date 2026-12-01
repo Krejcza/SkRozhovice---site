@@ -5,6 +5,7 @@ import img1 from '../components/images/dorost_foto4.jpg';
 import img2 from '../components/images/dorost_foto2.jpg';
 import img3 from '../components/images/dorost_foto3.jpg';
 import img4 from '../components/images/dorost_foto1.jpg';
+import img5 from '../components/images/dorost26.jpg';
 import Transition from '../Transition'
 import { Helmet } from 'react-helmet-async';
 
@@ -14,10 +15,13 @@ const Dorost = () => {
 
    // Data jsou správná
    const treneri = [
-      { jmeno: 'Uhlíř Jan', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 733 192 667'  },
+      { jmeno: 'Král Martin', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 774 912 913'  },
+      { jmeno: 'Tomčík Michal', pozice: 'Trenér', obrazek: trenerImg, telefon: '--- --- ---'  },
+      { jmeno: 'Holub Radim', pozice: 'Trenér', obrazek: trenerImg, telefon: '--- --- ---'  },
+      { jmeno: 'Semerád Miroslav', pozice: 'Trenér', obrazek: trenerImg, telefon: '--- --- ---'  },
    ];
 
- const images = [img1, img2, img3, img4];
+ const images = [img5, img1, img2, img3, img4];
 
  return (
   <>

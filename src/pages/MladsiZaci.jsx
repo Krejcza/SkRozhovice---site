@@ -4,6 +4,7 @@ import trenerImg from '../components/images/blank-profile-pic.webp';
 import img1 from '../components/images/mladsi_zaci_foto1.jpg';
 import img2 from '../components/images/mladsi_zaci_foto2.jpg';
 import img3 from '../components/images/mladsi_zaci_foto3.jpg';
+import img4 from '../components/images/mladsizaci.jpg';
 import Transition from '../Transition'
 import { Helmet } from 'react-helmet-async';
 
@@ -13,10 +14,12 @@ const MladsiZaci = () => {
 
   // Data jsou správná - 19.11.2024
   const treneri = [
-    { jmeno: 'Voženílek Vlastimil', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 739 401 331'},
+    { jmeno: 'Tomčík Jan', pozice: 'Trenér', obrazek: trenerImg, telefon: '--- --- ---'},
+    { jmeno: 'Salfický Martin', pozice: 'Trenér', obrazek: trenerImg, telefon: '--- --- ---'},
+    { jmeno: 'Michaela Uhlířová', pozice: 'Vedoucí', obrazek: trenerImg, telefon: '--- --- ---'},
   ];
 
-  const images = [img1, img2, img3];
+  const images = [img4, img1, img2, img3];
 
   return (
     <>

@@ -18,7 +18,7 @@ const Aktuality = () => {
     const fetchAktuality = async () => {
       try {
         setIsLoading(true);
-        const response = await fetch('https://backend-rozhovice.onrender.com/api/aktuality/main');
+const response = await fetch('https://skrozhovice-backend.vercel.app/api/aktuality/main');
         if (!response.ok) {
           throw new Error('Síťová odpověď nebyla v pořádku');
         }

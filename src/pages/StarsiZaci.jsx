@@ -3,6 +3,7 @@ import MainPageY from '../components/YOUNG-subpages/MainPageY';
 import trenerImg from '../components/images/blank-profile-pic.webp';
 import img1 from '../components/images/starsi_zaci_foto2.jpg';
 import img2 from '../components/images/starsi_zaci_foto1.jpg';
+import img3 from '../components/images/starsizaci.jpg';
 import Transition from '../Transition'
 import { Helmet } from 'react-helmet-async';
 
@@ -13,10 +14,12 @@ const StarsiZaci = () => {
 
   // Data jsou správná - 19.11.2024
   const treneri = [
-    { jmeno: 'Král Martin', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 774 912 913'  },
+    { jmeno: 'Tamchyna Michal', pozice: 'Trenér', obrazek: trenerImg, telefon: '--- --- ---'  },
+    { jmeno: 'Utendorský Jakub', pozice: 'Trenér', obrazek: trenerImg, telefon: '--- --- ---'  },
+    { jmeno: 'Barva Michal', pozice: 'Trenér', obrazek: trenerImg, telefon: '--- --- ---'  },
   ];
 
-  const images = [img1, img2];
+  const images = [img3, img1, img2];
 
   return (
     <>

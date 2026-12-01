@@ -31,7 +31,7 @@ const AktualityMain = () => {
     setError(null);
     try {
       // Načteme všechny aktuality najednou (bez stránkování)
-      const response = await fetch(`https://backend-rozhovice.onrender.com/api/aktuality/all?limit=1000`);
+const response = await fetch(`https://skrozhovice-backend.vercel.app/api/aktuality/all?limit=1000`);
       if (!response.ok) throw new Error(`Chyba při načítání dat: ${response.status}`);
       const data = await response.json();
       setAllNews(data.aktuality || []);

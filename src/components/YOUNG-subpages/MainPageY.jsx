@@ -14,7 +14,7 @@ const MainPageY = ({ title, zapasy, statistiky, tabulka, trener, galleryImages, 
         <h1>{title}</h1>
       </div>
       <div className='background-linear-deff'>
-        <p className='chained-teams'>{chainedTeams}</p>
+        {/* <p className='chained-teams'>{chainedTeams}</p> */}
         <div className='content-container'>
         <motion.div
                 className="pickme-animation"

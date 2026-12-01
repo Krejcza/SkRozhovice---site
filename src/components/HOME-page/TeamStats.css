@@ -166,6 +166,10 @@
       row-gap: 2rem;
    }
 
+   .stats-only h3{
+      text-align: center;
+   }
+
    .stats-win, .stats-loss, .stats-draw {
       width: 100%;
       height: 100%;

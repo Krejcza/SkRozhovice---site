@@ -15,6 +15,7 @@ import StarsiZaci from './pages/StarsiZaci';
 import Dorost from './pages/Dorost';
 import OKlubu from './pages/OKlubu';
 import Kontakt from './pages/Kontakt';
+import Bteam from './pages/Bteam';
 import ErrorPage from './pages/ErrorPage';
 import LoginUser from './pages/LoginUser';
 import BottomToTop from './components/BottomToTop';
@@ -78,6 +79,7 @@ const App = () => {
           <Route path='/MladsiZaci' element={<MladsiZaci />} />
           <Route path='/StarsiZaci' element={<StarsiZaci />} />
           <Route path='/Dorost' element={<Dorost />} />
+          <Route path='/Bteam' element={<Bteam />} />
           <Route path='/OKlubu' element={<OKlubu />} />
           <Route path='/Kontakt' element={<Kontakt />} />
           <Route path='/LoginUser' element={<LoginUser />} />

@@ -3,6 +3,7 @@ import MainPageY from '../components/YOUNG-subpages/MainPageY';
 import trenerImg from '../components/images/blank-profile-pic.webp';
 import img1 from '../components/images/starsi_pripravka_foto1.jpg';
 import img2 from '../components/images/starsi_pripravka_foto2.jpg';
+import img3 from '../components/images/starsi_pripravka.jpg';
 import Transition from '../Transition'
 import { Helmet } from 'react-helmet-async';
 
@@ -12,10 +13,13 @@ const StarsiPriprava = () => {
 
   // Data jsou správná - 19.11.2024
   const treneri = [
-    { jmeno: 'Uttendorský Jakub', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 606 602 249'}, { jmeno: 'Žáková Denisa', pozice: 'Hlavní vedoucí', obrazek: trenerImg, telefon: '+420 728 415 383' }
+    // { jmeno: 'Uttendorský Jakub', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 606 602 249'}, 
+    // { jmeno: 'Žáková Denisa', pozice: 'Hlavní vedoucí', obrazek: trenerImg, telefon: '+420 728 415 383' },
+     { jmeno: 'Čopák Josef', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 773 905 717' },
+     { jmeno: 'Janouch Jaroslav', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 731 654 905' },
   ];
 
-  const images = [img1, img2];
+  const images = [img3, img1, img2];
 
   return (
     <>

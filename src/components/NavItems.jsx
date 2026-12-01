@@ -46,6 +46,12 @@ export const oldDropdown = [
       title: 'A-tým',
       path:'/Ateam',
       cName: 'submenu-item'
+   },
+   {
+      id:13,
+      title: 'B-tým',
+      path:'/Bteam',
+      cName: 'submenu-item'
    }
 ]
 

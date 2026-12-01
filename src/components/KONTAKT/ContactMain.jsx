@@ -53,7 +53,7 @@ const ContactMain = () => {
    {
      image: refpic,
      name: 'Holub Martin',
-     position: 'Asistent trenéra',
+     position: 'Trenér B týmu',
      phone: '776 020 468'
    },
    {
@@ -72,16 +72,16 @@ const ContactMain = () => {
 
 
  const trainersYoung = [
-   {
-     image: refpic,
-     name: 'Voženílek Vlastimil',
-     position: 'Trenér Ml. žáci',
-     phone: '739 401 331'
-   },
+  //  {
+  //    image: refpic,
+  //    name: 'Voženílek Vlastimil',
+  //    position: 'Trenér Ml. žáci',
+  //    phone: '739 401 331'
+  //  },
    {
      image: refpic,
      name: 'Uttendorský Jakub',
-     position: 'Trenér St. přípravka',
+     position: 'Trenér St. žáci',
      phone: '606 602 249'
    },
    {
@@ -90,30 +90,30 @@ const ContactMain = () => {
      position: 'Vedoucí přípravky',
      phone: '728 415 383'
    },
-   {
+  //  {
+  //    image: refpic,
+  //    name: 'Uhlíř Jan',
+  //    position: 'Trenér Dorost',
+  //    phone: '733 192 667'
+  //  },
+  {
      image: refpic,
-     name: 'Uhlíř Jan',
-     position: 'Trenér Dorost',
-     phone: '733 192 667'
+     name: 'Tamchyna Michal',
+     position: 'Trenér St. žáci',
+     phone: '--- --- ---'
    },
    {
      image: refpic,
      name: 'Král Martin',
-     position: 'Trenér St. žáci',
+     position: 'Trenér Dorost',
      phone: '774 912 913'
    },
    {
     image: refpic,
     name: 'Čopák Josef',
-    position: 'Trenér Ml. přípravka',
+    position: 'Hl. trenér přípravek',
     phone: '733 192 667'
   },
-  {
-    image: refpic,
-    name: 'Janouch Jaroslav',
-    position: 'Trenér Ml. přípravka',
-    phone: '--- --- ---'
-  }
    
  ];
 

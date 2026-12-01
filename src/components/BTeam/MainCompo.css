@@ -1,0 +1,117 @@
+.container{
+   max-width: 1600px;
+   width: 100%;
+   padding: 1rem 2rem;
+   margin: 5rem auto;
+   border-radius: 15px;
+}
+
+
+.title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  margin-top: 2rem;
+  border-bottom: 2px solid #fff;
+  padding-bottom: 0.5rem;
+}
+
+.playerGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.playerCard {
+  position: relative;
+  background-color: #1a1a1a;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  box-shadow: 0px 5px 20px #00000075;
+  cursor: default;
+  height: 70px;
+  overflow: hidden;
+  will-change: transform, background-position;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.playerCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../images/hive-pattern-gold.png');
+  background-repeat: no-repeat;
+  background-size: 50%;
+  background-position: right center;
+  opacity: 1;
+  transition: 
+    background-position 0.8s ease-in-out,
+    background-size 0.8s ease-in-out,
+    opacity 0.8s ease-in-out;
+  z-index: 0;
+}
+
+.playerCard:hover::before {
+  background-position: left center;
+  background-size: 100%;
+  opacity: 0.3;
+}
+
+.playerCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+.resultsSection {
+  margin-top: 10rem;
+  text-align: center;
+  color: #1a1a1a;
+}
+
+.resultsTitle {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.resultsButton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #ffd700; 
+  color: #000;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-bottom: 0.75rem;
+}
+
+.resultsButton:hover {
+  background-color: #e5c100;
+  transform: scale(1.05);
+}
+
+.resultsSection p {
+  padding-bottom: 1rem;
+  padding-top: 1rem;
+  font-size: 1rem;
+  color: #1a1a1a;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+
+@media (max-width: 1000px) {
+    .playerCard {
+    font-size: 1rem;
+    }
+
+.resultsSection p {
+  padding-bottom: 2rem;
+  padding-top: 2rem;
+}
+}

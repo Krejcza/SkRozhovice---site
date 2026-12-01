@@ -12,59 +12,75 @@ import AnimatedText from './AnimatedText';
 import './MainPageOld.css'
 import barva from '../images/CARDS/Barva.png'
 import kudlacek from '../images/CARDS/Kudláček.png'
-import bednarz from '../images/CARDS/Bednarz.png'
 import dvorak from '../images/CARDS/Dvořák.png'
 import fedor from '../images/CARDS/Fedor.png'
 import holecek from '../images/CARDS/Holeček.png'
-import holub from '../images/CARDS/Holub.png'
 import holubml from '../images/CARDS/Holubml.png'
 import holy from '../images/CARDS/Holý.png'
 import kopp from '../images/CARDS/Kopp.png'
-import kostinec from '../images/CARDS/Kostinec.png'
 import malek from '../images/CARDS/Málek.png'
 import mudrunka from '../images/CARDS/Mudruňka.png'
 import novak from '../images/CARDS/Novák.png'
 import pekar from '../images/CARDS/Pekař.png'
 import pleskot from '../images/CARDS/Pleskot.png'
-import backovsky from '../images/CARDS/Bačkovský.png'
 import serhii from '../images/CARDS/Shrhii.png'
 import stejskal from '../images/CARDS/Stejskal.png'
 import vasko from '../images/CARDS/Vaško.png'
 import vozenilek from '../images/CARDS/Voženílek.png'
 import zalud from '../images/CARDS/Žalud.png'
+import kobera from '../images/CARDS/Kobera.png'
+import machacek from '../images/CARDS/Macháček.png'
+import zrust from '../images/CARDS/Zrůst.png'
+import hisan from '../images/CARDS/Hisan.png'
+import popilek from '../images/CARDS/Popílek.png'
+import korecek from '../images/CARDS/Koreček.png'
+import janouch from '../images/CARDS/Janouch.png'
+import vozenileks from '../images/CARDS/Voženílek S.png'
+import holecekv from '../images/CARDS/Holeček V.png'
+import valenta from '../images/CARDS/Valenta.png'
+
 
 
 const goalkeepers = [
    { name: 'Barva Michal', image: barva },
    { name: 'Kudláček Lukáš', image: kudlacek },
-   { name: 'Pleskot Matěj', image: pleskot },
-   { name: 'Málek Patrik', image: malek },
+  //  { name: 'Pleskot Matěj', image: pleskot },
+   { name: 'Janouch Jaroslav', image: janouch },
+  //  { name: 'Kobera Matěj', image: kobera },
  ];
 
  const defenders = [
-   { name: 'Pieies Sehrhii', image: serhii },
+  //  { name: 'Pieies Sehrhii', image: serhii },
    { name: 'Vaško Jakub', image: vasko },
-   { name: 'Fedor Viacheslav', image: fedor },
+  //  { name: 'Fedor Viacheslav', image: fedor },
    { name: 'Dvořák Denis', image: dvorak },
+   { name: 'Macháček Adam', image: machacek },
+   { name: 'Voženílek Samuel', image: vozenileks },
+   { name: 'Holeček Vojtěch', image: holecekv },
  ];
 
  const midfielders = [
-   { name: 'Holub Martin', image: holub },
+  //  { name: 'Holub Martin', image: holub },
    { name: 'Mudruňka Josef', image: mudrunka },
    { name: 'Kopp Zdeněk', image: kopp },
-   { name: 'Bačkovský Petr', image: backovsky },
+  //  { name: 'Bačkovský Petr', image: backovsky },
    { name: 'Stejskal David', image: stejskal },
    { name: 'Holeček Filip', image: holecek },
    { name: 'Pekař Jiří', image: pekar },
    { name: 'Novák Filip', image: novak },
-   { name: 'Kostinec Jakub', image: kostinec },
-   { name: 'Holub Marek', image: holubml },
+  //  { name: 'Kostinec Jakub', image: kostinec },
+  //  { name: 'Holub Marek', image: holubml },
+   { name: 'Zrůst David', image: zrust },
+   { name: 'Popílek Matěj', image: popilek },
+   { name: 'Koreček Adam', image: korecek },
  ];
 
  const attackers = [
    { name: 'Voženílek Jakub', image: vozenilek },
    { name: 'Žalud Daniel', image: zalud },
    { name: 'Holý Jakub', image: holy },
+   { name: 'Hisan Adam', image: hisan },
+   { name: 'Valenta Adam', image: valenta },
  ];
 
  const realizeTeam = [
@@ -77,7 +93,7 @@ const goalkeepers = [
    {
      image: refpic,
      name: 'Holub Martin',
-     position: 'Asistent trenéra',
+     position: 'Trenér B týmu',
      phone: '776 020 468'
    },
    {
@@ -133,7 +149,7 @@ const goalkeepers = [
      setError(null);
  
      try {
-       const response = await fetch(`https://backend-rozhovice.onrender.com/api/players/name/${encodeURIComponent(player.name)}`);
+const response = await fetch(`https://skrozhovice-backend.vercel.app/api/players/name/${encodeURIComponent(player.name)}`);
        if (!response.ok) {
          throw new Error('Failed to fetch player details');
        }
@@ -363,8 +379,8 @@ const goalkeepers = [
          <MatchesTable />
          <div className="actual-score">
            <FontAwesomeIcon icon={faChevronRight} className='icon-chev icon-chev-right' />
-           <a href="https://www.fotbal.cz/souteze/turnaje/table/3754394e-7ec1-4d2d-93f9-443e9621e358" target="_blank" rel="noopener noreferrer">
-             AKTUÁLNÍ TABULKA AGRO CS 1.A PARDUBICKÝ KRAJ
+           <a href="https://www.fotbal.cz/souteze/turnaje/zapas/00726a39-5ad1-4d70-82d2-77dbf79a143d" target="_blank" rel="noopener noreferrer">
+             AKTUÁLNÍ TABULKA A1A - Tlapnet 5. liga mužů
            </a>
            <FontAwesomeIcon icon={faChevronLeft} className='icon-chev icon-chev-left' />
          </div>

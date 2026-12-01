@@ -7,10 +7,27 @@ import { faTrophy, faTimesCircle, faEquals } from "@fortawesome/free-solid-svg-i
 
 
 const MatchesTable = () => {
+
+  const getDefaultSeason = () => {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth(); // 0 = leden, 6 = červenec
+
+  const startYear = month >= 6 ? year : year - 1;
+  const endYear = startYear + 1;
+
+  return `${startYear}/${endYear}`;
+};
+
+
+const seasonOptions = ["2024/2025", "2025/2026", "2026/2027"];
   const [matches, setMatches] = useState([]);
+  const [matchesError, setMatchesError] = useState(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [players, setPlayers] = useState([]);
+  const [selectedSeason, setSelectedSeason] = useState(getDefaultSeason());
   const [newMatch, setNewMatch] = useState({
     round: '',
     date: '',
@@ -18,7 +35,8 @@ const MatchesTable = () => {
     teamDomaci: '',
     teamHoste: '',
     score: '',
-    mvpPlayer: ''
+    mvpPlayer: '',
+    season: selectedSeason,
   });
   const [editMatch, setEditMatch] = useState(null);
 
@@ -35,50 +53,80 @@ const MatchesTable = () => {
       }
     }
 
+    const controller = new AbortController();
     const fetchPlayers = async () => {
       try {
-        const response = await fetch('https://backend-rozhovice.onrender.com/api/players');
+        const response = await fetch('https://skrozhovice-backend.vercel.app/api/players', { signal: controller.signal });
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();
-        setPlayers(data);
+        if (!Array.isArray(data)) throw new Error('Neplatná odpověď API');
+        if (!controller.signal.aborted) setPlayers(data);
       } catch (error) {
-        console.error('Chyba načítání hráčů:', error.message);
+        if (!controller.signal.aborted) console.error('Chyba načítání hráčů:', error);
       }
     };
-
     fetchPlayers();
-
-    // Načtení zápasů z api
-    const fetchMatches = async () => {
-      try {
-        setIsLoading(true);
-        const response = await fetch('https://backend-rozhovice.onrender.com/api/matches');
-        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-        const data = await response.json();
-
-        //srování zápasů podle kola
-        setMatches(data.sort((a, b) => a.round - b.round));
-      } catch (error) {
-        console.error('Chyba načítání zápasů:', error.message);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchMatches();
+    return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    let retryTimer;
+    let requestTimer;
+    const fetchMatches = async (attempt = 1) => {
+      const request = new AbortController();
+      const abortRequest = () => request.abort();
+      controller.signal.addEventListener('abort', abortRequest, { once: true });
+      requestTimer = setTimeout(abortRequest, 15000);
+      try {
+        const response = await fetch(`https://skrozhovice-backend.vercel.app/api/matches?season=${encodeURIComponent(selectedSeason)}`, {
+          signal: request.signal,
+          cache: 'no-store'
+        });
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error('Neplatná odpověď API');
+        if (controller.signal.aborted) return;
+        setMatches(data.sort((a, b) => a.round - b.round));
+        setIsLoading(false);
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.error('Chyba načítání zápasů:', error);
+        if (attempt < 3) {
+          retryTimer = setTimeout(() => fetchMatches(attempt + 1), attempt * 1000);
+        } else {
+          setMatchesError('Zápasy se nepodařilo načíst.');
+          setIsLoading(false);
+        }
+      } finally {
+        clearTimeout(requestTimer);
+        controller.signal.removeEventListener('abort', abortRequest);
+      }
+    };
+    setIsLoading(true);
+    setMatchesError(null);
+    setMatches([]);
+    fetchMatches();
+    return () => {
+      controller.abort();
+      clearTimeout(retryTimer);
+      clearTimeout(requestTimer);
+    };
+  }, [selectedSeason, reloadKey]);
+
   // Funkce na přidání nového zápasu
-  const handleAddMatch = async () => {
-    try {
-      const response = await fetch('https://backend-rozhovice.onrender.com/api/matches', {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
-        body: JSON.stringify(newMatch),
-      });
+const handleAddMatch = async () => {
+  try {
+    const response = await fetch('https://skrozhovice-backend.vercel.app/api/matches', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      },
+      body: JSON.stringify({
+        ...newMatch,
+      })
+    });
   
       if (response.ok) {
         const addedMatch = await response.json();
@@ -97,10 +145,11 @@ const MatchesTable = () => {
     if (editMatch) {
       const updatedData = {
         ...editMatch,
-        mvpPlayer: editMatch.mvpPlayer || ''
+        mvpPlayer: editMatch.mvpPlayer || '',
+        season: editMatch.season || selectedSeason
       };
       try {
-        const response = await fetch(`https://backend-rozhovice.onrender.com/api/matches/${editMatch._id}`, {
+        const response = await fetch(`https://skrozhovice-backend.vercel.app/api/matches/${editMatch._id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -124,13 +173,14 @@ const MatchesTable = () => {
     }
   };
 
+
   // Function to delete a match
   const handleDeleteMatch = async (id) => {
     const confirmDelete = window.confirm('Opravdu chcete smazat tento zápas?');
   
     if (confirmDelete) {
       try {
-        const response = await fetch(`https://backend-rozhovice.onrender.com/api/matches/${id}`, {
+        const response = await fetch(`https://skrozhovice-backend.vercel.app/api/matches/${id}`, {
           method: 'DELETE',
           headers: { 
             'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -184,11 +234,30 @@ const MatchesTable = () => {
 
   return (
     <div className="matches-table">
+
+      <div className="season-selector">
+        <label htmlFor="season">Vyber sezónu:</label>
+        <select
+          id="season"
+          value={selectedSeason}
+          onChange={(e) => setSelectedSeason(e.target.value)}
+        >
+<option value="2026/2027">2026/2027</option>
+<option value="2025/2026">2025/2026</option>
+<option value="2024/2025">2024/2025</option>
+        </select>
+      </div>
+
       <h2 className='main-topic-small'>Seznam Zápasů</h2>
       {isLoading ? (
         <div className="spinner-container">
           <div className="spinner-table"></div>
           <p>Načítáme zápasy. Prosíme o strpení.</p>
+        </div>
+      ) : matchesError ? (
+        <div className="spinner-container" role="alert">
+          <p>{matchesError}</p>
+          <button type="button" className="editation-match-btn" onClick={() => setReloadKey((prev) => prev + 1)}>Načíst znovu</button>
         </div>
       ) : (
         <>
@@ -222,7 +291,7 @@ const MatchesTable = () => {
                     <td>
                       <div className='buttons-for-editation-match'>
                         <button className='editation-match-btn' onClick={() => {
-                          setEditMatch({ ...match });
+                           setEditMatch({ ...match, season: match.season || selectedSeason });
                         }}>Editovat</button>
                         <button className='deletion-match-btn' onClick={() => handleDeleteMatch(match._id)}>Smazat</button>
                       </div>
@@ -236,6 +305,20 @@ const MatchesTable = () => {
           {isLoggedIn && (
             <div className="add-match-form">
               <h3>Přidat nový zápas</h3>
+              <label htmlFor="season-new">Sezóna:</label>
+              <select
+                id="season-new"
+                value={newMatch.season}
+                onChange={(e) =>
+                  setNewMatch((prev) => ({ ...prev, season: e.target.value }))
+                }
+              >
+                {seasonOptions.map((season) => (
+                  <option key={season} value={season}>
+                    {season}
+                  </option>
+                ))}
+              </select>
               <label htmlFor="round-mtch">Kolo:</label>
               <input
                 id='round-mtch'
@@ -305,6 +388,20 @@ const MatchesTable = () => {
           {editMatch && (
             <div className="edit-match-form">
               <h3>Upravit zápas - Kolo {editMatch.round}</h3>
+
+              <label htmlFor="season-mtch">Sezóna:</label>
+              <select
+                id="season-mtch"
+                name="season"
+                value={editMatch.season || seasonOptions[seasonOptions.length - 1]}
+                onChange={handleEditInputChange}
+              >
+                {seasonOptions.map((season) => (
+                  <option key={season} value={season}>
+                    {season}
+                  </option>
+                ))}
+              </select>
               <label htmlFor="date-mtch">Datum:</label>
               <input
                 id='date-mtch'
@@ -376,5 +473,4 @@ const MatchesTable = () => {
     </div>
   );
 };
-
 export default MatchesTable;

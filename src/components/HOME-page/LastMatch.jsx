@@ -19,8 +19,8 @@ const LastMatch = () => {
      try {
        setIsLoading(true);
        const [matchesResponse, playersResponse] = await Promise.all([
-        fetch('https://backend-rozhovice.onrender.com/api/matches'),
-        fetch('https://backend-rozhovice.onrender.com/api/players')
+        fetch('https://skrozhovice-backend.vercel.app/api/matches'),
+        fetch('https://skrozhovice-backend.vercel.app/api/players')
       ]);
 
       if (!matchesResponse.ok || !playersResponse.ok) {
@@ -103,7 +103,7 @@ const LastMatch = () => {
       <div className="background-linear-deff">
         <h2 className='main-topic-small bl'>Rychlý přehled</h2>
 
-        <p className='about-our-ftb'>Fotbalový klub SK Rozhovice, založený v roce 1920, se pyšní bohatou historií a v současné době působí v 1.A třídě Pardubického kraje. Po úspěšné sezóně 2023/2024, kdy se tým stal vícemistrem, si zajistil postup do této soutěže. Klubové barvy jsou modrá, žlutá a červená.</p>
+        <p className='about-our-ftb'>Fotbalový klub SK Rozhovice, založený v roce 1920, se pyšní bohatou historií a pevně zakořeněnou tradicí v regionálním fotbale. V sezóně 2023/2024 tým poprvé nastoupil v 1. A třídě Pardubického kraje, kterou hned při své premiérové účasti dokázal vyhrát a tím si zajistil historický postup do krajského přeboru pro sezónu 2025/2026. Klubové barvy jsou modrá, žlutá a červená.</p>
         
         {isLoading && (
           <div className="loader-container-main">

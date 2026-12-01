@@ -3,6 +3,7 @@ import MainPageY from '../components/YOUNG-subpages/MainPageY';
 import trenerImg from '../components/images/blank-profile-pic.webp';
 import img1 from '../components/images/mladsi_pripravka_foto1.jpg';
 import img2 from '../components/images/mladsi_pripravka_foto2.jpg';
+import img3 from '../components/images/mladsi_pripravka.jpg';
 import Transition from '../Transition'
 import { Helmet } from 'react-helmet-async';
 
@@ -12,10 +13,10 @@ const MladsiPriprava = () => {
 
   // Data jsou správná
   const treneri = [
-      { jmeno: 'Čopák Josef', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 773 905 717' }, { jmeno: 'Janouch Jaroslav', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 --- --- ---' }, { jmeno: 'Žáková Denisa', pozice: 'Hlavní vedoucí', obrazek: trenerImg, telefon: '+420 728 415 383' }
+      { jmeno: 'Pištínek Libor', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 774 551 870' }, { jmeno: 'Škvrnák Jan', pozice: 'Trenér', obrazek: trenerImg, telefon: '+420 604 478 653' }, { jmeno: 'Žáková Denisa', pozice: 'Hlavní vedoucí', obrazek: trenerImg, telefon: '+420 728 415 383' }
   ];
 
-  const images = [img1, img2];
+  const images = [img3, img1, img2];
 
   return (
     <>

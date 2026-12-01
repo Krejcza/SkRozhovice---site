@@ -31,7 +31,7 @@ const EditAktualita = ({ aktualita, onUpdate, onCancel }) => {
     // Logika pro nahrání nového obrázku přes Cloudinary
     try {
       if (selectedFile) {
-        const response = await fetch('https://backend-rozhovice.onrender.com/api/get-upload-url', { method: 'POST' });
+const response = await fetch('https://skrozhovice-backend.vercel.app/api/get-upload-url', { method: 'POST' });
         const data = await response.json();
   
         const formData = new FormData();
@@ -69,7 +69,7 @@ const EditAktualita = ({ aktualita, onUpdate, onCancel }) => {
       };
 
       // Odeslání dat na server metodou PUT
-      const response = await fetch(`https://backend-rozhovice.onrender.com/api/aktuality/${aktualita._id}`, {
+const response = await fetch(`https://skrozhovice-backend.vercel.app/api/aktuality/${aktualita._id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

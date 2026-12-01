@@ -38,7 +38,7 @@ const OneAktualita = ({ id, date, headline, image, text, category, goal, lineup 
     const fetchStatus = async () => {
       try {
         setIsLoading(true);
-        const response = await fetch(`https://backend-rozhovice.onrender.com/api/aktualita/${id}/status`);
+        const response = await fetch(`https://skrozhovice-backend.vercel.app/api/aktualita/${id}/status`);
         
         if (!response.ok) {
           const savedStatus = getCookieStatus();
@@ -107,7 +107,7 @@ const OneAktualita = ({ id, date, headline, image, text, category, goal, lineup 
             await handleRemoveDislike();
           }
     
-          const response = await fetch(`https://backend-rozhovice.onrender.com/api/aktualita/${id}/like`, { 
+          const response = await fetch(`https://skrozhovice-backend.vercel.app/api/aktualita/${id}/like`, { 
             method: 'POST',
             headers: {
               'Content-Type': 'application/json'
@@ -148,7 +148,7 @@ const OneAktualita = ({ id, date, headline, image, text, category, goal, lineup 
             await handleRemoveLike();
           }
     
-          const response = await fetch(`https://backend-rozhovice.onrender.com/api/aktualita/${id}/dislike`, { 
+          const response = await fetch(`https://skrozhovice-backend.vercel.app/api/aktualita/${id}/dislike`, { 
             method: 'POST',
             headers: {
               'Content-Type': 'application/json'
@@ -175,7 +175,7 @@ const OneAktualita = ({ id, date, headline, image, text, category, goal, lineup 
     
       const handleRemoveLike = async () => {
         try {
-          const response = await fetch(`https://backend-rozhovice.onrender.com/api/aktualita/${id}/unlike`, { 
+          const response = await fetch(`https://skrozhovice-backend.vercel.app/api/aktualita/${id}/unlike`, { 
             method: 'POST',
             headers: {
               'Content-Type': 'application/json'
@@ -198,7 +198,7 @@ const OneAktualita = ({ id, date, headline, image, text, category, goal, lineup 
     
       const handleRemoveDislike = async () => {
         try {
-          const response = await fetch(`https://backend-rozhovice.onrender.com/api/aktualita/${id}/undislike`, { 
+          const response = await fetch(`https://skrozhovice-backend.vercel.app/api/aktualita/${id}/undislike`, { 
             method: 'POST',
             headers: {
               'Content-Type': 'application/json'
@@ -249,7 +249,12 @@ const OneAktualita = ({ id, date, headline, image, text, category, goal, lineup 
         </div>
         <div className="both-fill-like">
         <div className='aktualita-filling'>
-          <p className="text-akt">{text}</p>
+          <div className="text-akt">
+            {text.split('\n').map((line, index) => (
+              <p key={index}>{line}</p>
+            ))}
+          </div>
+
           {(category === "ZÁPAS") && (
             <div className='goal-score-ing'>
               <FontAwesomeIcon icon={faFutbol} className='futbolka' />

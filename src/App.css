@@ -70,6 +70,10 @@ body{
    z-index: 1;
 }
 
+/* .background-black.nb::before{
+   display: none;
+} */
+
 
 
 .bl{
